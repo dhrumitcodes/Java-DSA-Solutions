@@ -1,0 +1,36 @@
+class Solution {
+    public int minimumAverageDifference(int[] nums) {
+        int n = nums.length;
+        long totalSum = 0;
+        for (int x : nums) {
+            totalSum += x;
+        }
+
+        long leftSum = 0;
+        long minDiff = Long.MAX_VALUE;
+        int bestIdx = 0;
+
+        for (int i = 0; i < n; i++) {
+            leftSum += nums[i];
+            long rightSum = totalSum - leftSum;
+
+            int leftCount = i + 1;
+            int rightCount = n - i - 1;
+
+            long leftAvg = leftSum / leftCount;
+            long rightAvg = (rightCount == 0) ? 0 : (rightSum / rightCount);
+            long diff = Math.abs(leftAvg - rightAvg);
+
+            if (diff < minDiff) {
+                minDiff = diff;
+                bestIdx = i;
+            }
+        }
+
+        return bestIdx;
+    }
+}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
